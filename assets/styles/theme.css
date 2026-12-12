@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+:root{--bg:#0a1020;--panel:#121a2e;--edge:rgba(130,150,255,.16);--blue:#3b82f6;--violet:#8b5cf6;--cyan:#22d3ee;--text:#eef1fb;--mute:#9aa6c4;}
+html,body,[class*="css"],.stApp{font-family:'Inter',system-ui,sans-serif;color:var(--text);}
+.stApp{background:radial-gradient(1100px 520px at 85% -10%,rgba(139,92,246,.22),transparent 60%),radial-gradient(900px 480px at -5% 10%,rgba(59,130,246,.18),transparent 55%),var(--bg);}
+h1,h2,h3{font-family:'Sora',sans-serif;letter-spacing:-.01em;}
+#MainMenu,footer{visibility:hidden;}
+section[data-testid="stSidebar"]{background:#0c1326;border-right:1px solid var(--edge);}
+.ls-brand{font-family:'Sora';font-weight:700;font-size:1.35rem;background:linear-gradient(90deg,var(--blue),var(--violet) 60%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.ls-card{background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid var(--edge);border-radius:16px;padding:1.1rem 1.25rem;backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.28);}
+.ls-metric .v{font-family:'Sora';font-size:1.8rem;font-weight:600;}
+.ls-metric .k{color:var(--mute);font-size:.85rem;}
+.ls-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;padding:1.2rem 0 .5rem;}
+.ls-hero h1{font-size:clamp(2.4rem,5vw,3.8rem);margin:0 0 .4rem;line-height:1.05;}
+.ls-hero p{color:var(--mute);max-width:52ch;font-size:1.05rem;line-height:1.55;}
+.ls-pill{display:inline-block;padding:.18rem .7rem;border-radius:999px;font-size:.78rem;border:1px solid var(--edge);color:var(--mute);}
+.ls-ok{color:#34d399;border-color:rgba(52,211,153,.4);} .ls-warn{color:#fbbf24;border-color:rgba(251,191,36,.4);} .ls-bad{color:#f87171;border-color:rgba(248,113,113,.4);}
+.ls-transcript{font-family:'Sora';font-size:1.5rem;line-height:1.5;border-left:3px solid var(--violet);padding-left:1rem;}
+div.stButton>button,div.stDownloadButton>button{border-radius:12px;border:1px solid var(--edge);background:linear-gradient(90deg,#2f6df0,#7c4ee8);color:#fff;font-weight:600;transition:filter .15s;}
+div.stButton>button:hover,div.stDownloadButton>button:hover{filter:brightness(1.12);border-color:var(--cyan);}
+div.stButton>button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
+@media(max-width:820px){.ls-hero{grid-template-columns:1fr;}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}

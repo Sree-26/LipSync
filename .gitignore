@@ -1,6 +1,12 @@
-﻿.venv/
+.venv/
 __pycache__/
-*.pyc
-.env
-.vscode/
 .pytest_cache/
+*.pth
+*.pt
+*.ckpt
+models/weights/
+data/history.json
+data/results/
+*.mp4
+*.avi
+*.mov
