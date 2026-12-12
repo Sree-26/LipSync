@@ -1,12 +1,13 @@
-"""Loads a real pretrained VSR model if (and only if) one is installed. Otherwise returns an
-UnloadedRecognizer carrying the exact reason, so the UI shows a real status instead of fake output."""
+"""Loads the real pretrained model if everything is in place; otherwise returns an
+UnloadedRecognizer with the exact reason (shown in the UI). Never fabricates output."""
 from __future__ import annotations
 from pathlib import Path
 from config import CONFIG
-from modules.recognition import UnloadedRecognizer
+from modules.recognition import UnloadedRecognizer, ModelUnavailableError
 
 
-def resolve_device(pref: str = CONFIG.model.device) -> str:
+def resolve_device(pref: str = None) -> str:
+    pref = pref or CONFIG.model.device
     if pref != "auto":
         return pref
     try:
@@ -17,18 +18,18 @@ def resolve_device(pref: str = CONFIG.model.device) -> str:
 
 
 def load_recognizer():
-    ckpt = Path(CONFIG.model.checkpoint_path)
     try:
         import torch  # noqa: F401
-    except Exception as e:  # torch missing or blocked by Windows policy
+    except Exception as e:
         return UnloadedRecognizer(f"PyTorch is not importable ({type(e).__name__}). Install torch 2.2.2 (CPU) "
-                                  "or run inference in Google Colab.")
-    if not ckpt.exists():
-        return UnloadedRecognizer(f"Model checkpoint not found at {ckpt}. Set LIPSYNC_CHECKPOINT or download "
-                                  "a visual-only checkpoint (see README, model phase).")
+                                  "locally (pip install -r requirements-model.txt). The hosted demo does not include the model.")
+    repo = Path(CONFIG.model.repo_dir)
+    if not repo.is_dir():
+        return UnloadedRecognizer(f"Model code not found at {repo}. Run: python scripts/setup_vsr.py")
     try:
-        from models.adapter import build_recognizer   # written in the model-integration phase
-    except ImportError:
-        return UnloadedRecognizer("Checkpoint present, but the model adapter (models/adapter.py) is not "
-                                  "implemented yet.")
-    return build_recognizer(ckpt, resolve_device())
+        from models.adapter import build_recognizer
+        return build_recognizer(resolve_device())
+    except ModelUnavailableError as e:
+        return UnloadedRecognizer(str(e))
+    except Exception as e:
+        return UnloadedRecognizer(f"Model failed to load: {type(e).__name__}: {e}")

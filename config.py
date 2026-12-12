@@ -45,9 +45,14 @@ class MouthConfig:
 
 @dataclass
 class ModelConfig:
-    name: str = _env("LIPSYNC_MODEL_NAME", "auto_avsr_vsr")
-    checkpoint_path: str = _env("LIPSYNC_CHECKPOINT", str(ROOT / "models" / "weights" / "vsr.pth"))
-    device: str = _env("LIPSYNC_DEVICE", "auto")  # auto | cpu | cuda
+    # Auto-AVSR / "Visual Speech Recognition for Multiple Languages" (mpc001), visual-only.
+    # The repo is cloned (not vendored) into third_party/ by scripts/setup_vsr.py.
+    name: str = _env("LIPSYNC_MODEL_NAME", "Auto-AVSR VSR (LRS3)")
+    repo_dir: str = _env("LIPSYNC_VSR_REPO", str(ROOT / "third_party" / "Visual_Speech_Recognition_for_Multiple_Languages"))
+    # LRS3_V_WER19.1 (891 MB, best) or LRS3_V_WER32.3 (186 MB, much lighter on CPU)
+    config_name: str = _env("LIPSYNC_VSR_CONFIG", "LRS3_V_WER19.1")
+    beam_size: int = _env("LIPSYNC_BEAM", 10)      # paper default is 40; lower = faster on CPU
+    device: str = _env("LIPSYNC_DEVICE", "auto")   # auto | cpu | cuda
 
 
 @dataclass

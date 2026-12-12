@@ -9,6 +9,10 @@ class ModelUnavailableError(RuntimeError):
     pass
 
 
+class RecognitionError(RuntimeError):
+    """The model is loaded but this particular clip could not be processed."""
+
+
 @dataclass
 class Transcription:
     text: str
@@ -20,7 +24,7 @@ class Transcription:
 
 class Recognizer(Protocol):
     name: str
-    def transcribe(self, mouth_clip: Sequence[np.ndarray]) -> Transcription: ...
+    def transcribe(self, frames_bgr: Sequence[np.ndarray], fps: float = 25.0) -> Transcription: ...
 
 
 class UnloadedRecognizer:
@@ -30,5 +34,5 @@ class UnloadedRecognizer:
     def __init__(self, reason: str):
         self.reason = reason
 
-    def transcribe(self, mouth_clip):
+    def transcribe(self, frames_bgr, fps: float = 25.0):
         raise ModelUnavailableError(self.reason)

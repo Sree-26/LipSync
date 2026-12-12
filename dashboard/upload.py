@@ -5,7 +5,7 @@ import numpy as np
 import streamlit as st
 from dashboard.common import card, pill, goto, get_recognizer
 from modules.preprocessing import run_preprocessing
-from modules.recognition import ModelUnavailableError
+from modules.recognition import ModelUnavailableError, RecognitionError
 from models.inference import run_inference
 from utils.validators import VideoValidationError, validate_video_file
 from utils import history
@@ -60,8 +60,11 @@ def render():
         st.warning("Recognition skipped: the mouth was not found in enough frames.")
     else:
         try:
-            trans = run_inference(get_recognizer(), res.mouth_enhanced)
+            trans = run_inference(get_recognizer(), res.enhanced_frames, res.meta['fps'])
             rec_status = "transcribed"
+        except RecognitionError as e:
+            rec_status = "could not recognise"
+            st.warning(f"The model could not process this clip: {e}")
         except ModelUnavailableError as e:
             rec_status = "model unavailable"
             st.error(f"Quality analysis finished, but no transcription: {e}")

@@ -4,7 +4,7 @@ __pycache__/
 *.pth
 *.pt
 *.ckpt
-models/weights/
+third_party/
 data/history.json
 data/results/
 *.mp4

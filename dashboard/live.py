@@ -7,7 +7,7 @@ from dashboard.common import card, pill, get_recognizer
 from modules.video_input import webcam_available, WebcamCapture
 from modules.face_detection import FaceDetector
 from modules.mouth_extraction import extract_mouths, fill_gaps
-from modules.recognition import ModelUnavailableError
+from modules.recognition import ModelUnavailableError, RecognitionError
 from models.inference import run_inference
 
 CLIP_S = 3.0
@@ -72,18 +72,18 @@ def render():
                                      unsafe_allow_html=True)
                 buf.append(f)
                 if time.time() - t_clip >= CLIP_S:
+                    t_clip_start = t_clip
                     clip, buf, t_clip = buf, [], time.time()
                     if rec.name == "none":
                         continue
                     status_slot.markdown(pill("Model processing…", "ls-warn"), unsafe_allow_html=True)
                     try:
-                        mr = extract_mouths(clip, detector=det)
-                        if mr.missing_ratio > 0.4:
-                            continue
-                        t = run_inference(rec, fill_gaps(mr.crops))
+                        t = run_inference(rec, clip, max(1.0, len(clip) / max(time.time() - t_clip_start, 0.1)))
                         if t.text.strip():
                             S.live_text.append(t.text.strip())
                             out_slot.markdown('<div class="ls-card ls-transcript">' + " ".join(S.live_text) + "</div>", unsafe_allow_html=True)
+                    except RecognitionError as e:
+                        card_.warning(f"Skipped a clip: {e}")
                     except ModelUnavailableError as e:
                         card_.error(str(e))
                     except Exception as e:
