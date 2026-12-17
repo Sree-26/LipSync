@@ -1,6 +1,0 @@
-# Local model setup (Windows, Python 3.11). Install AFTER requirements.txt:
-#   python -m pip install torch==2.2.2 --index-url https://download.pytorch.org/whl/cpu
-#   python -m pip install -r requirements-model.txt
-# torchaudio and torchvision are NOT needed.
-scikit-image>=0.21
-six>=1.16

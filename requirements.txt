@@ -1,5 +1,0 @@
-numpy>=1.26,<2
-opencv-python-headless>=4.8,<4.12
-mediapipe==0.10.21
-streamlit>=1.35
-plotly>=5.20
